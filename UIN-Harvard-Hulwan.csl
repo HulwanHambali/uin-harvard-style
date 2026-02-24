@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl"
+       class="in-text"
+       version="1.0"
+       demote-non-dropping-particle="sort-only">
+
+  <info>
+    <title>UIN Harvard - Hulwan Hambali (Indonesia)</title>
+    <id>http://csl.mendeley.com/styles/uin-harvard-hambali-indonesia</id>
+    <link href="http://www.zotero.org/styles/harvard-cite-them-right-11th-edition" rel="template"/>
+    <author>
+      <name>Hulwan Hambali</name>
+    </author>
+    <category citation-format="author-date"/>
+    <updated>2026-02-24</updated>
+  </info>
+
+  <!-- ================= LOCALE (FIXED) ================= -->
+  <locale>
+    <terms>
+      <term name="and">dan</term>
+      <term name="et-al">dkk</term>
+      <term name="available at">Tersedia di</term>
+      <term name="accessed">Diakses</term>
+      <term name="no date">tanpa tahun</term>
+    </terms>
+  </locale>
+
+  <!-- ================= AUTHOR ================= -->
+  <macro name="author">
+    <names variable="author">
+      <name and="text"
+            delimiter-precedes-last="never"
+            initialize-with="."
+            name-as-sort-order="all"/>
+      <et-al/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <macro name="author-short">
+    <names variable="author">
+      <name form="short"
+            and="text"
+            delimiter-precedes-last="never"/>
+      <et-al/>
+      <substitute>
+        <names variable="editor"/>
+        <names variable="translator"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+
+  <!-- ================= YEAR ================= -->
+  <macro name="year-date">
+    <choose>
+      <if variable="issued">
+        <date variable="issued">
+          <date-part name="year"/>
+        </date>
+        <text variable="year-suffix"/>
+      </if>
+      <else>
+        <text term="no date"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- ================= TITLE ================= -->
+  <macro name="title">
+    <choose>
+      <if type="bill book legal_case legislation motion_picture report song thesis webpage graphic" match="any">
+        <text variable="title" font-style="italic"/>
+      </if>
+      <else>
+        <text variable="title" quotes="true"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- ================= EDITION ================= -->
+  <macro name="edition">
+    <choose>
+      <if is-numeric="edition">
+        <group delimiter=" ">
+          <number variable="edition" form="ordinal"/>
+          <text term="edition"/>
+        </group>
+      </if>
+      <else>
+        <text variable="edition"/>
+      </else>
+    </choose>
+  </macro>
+
+  <!-- ================= PUBLISHER ================= -->
+  <macro name="publisher">
+    <group delimiter=": ">
+      <text variable="publisher-place"/>
+      <text variable="publisher"/>
+    </group>
+  </macro>
+
+  <!-- ================= ACCESS ================= -->
+  <macro name="access">
+    <choose>
+      <if variable="DOI">
+        <group delimiter=": ">
+          <text term="available at"/>
+          <text variable="DOI" prefix="https://doi.org/"/>
+        </group>
+      </if>
+      <else-if variable="URL">
+        <group delimiter=" ">
+          <group delimiter=": ">
+            <text term="available at"/>
+            <text variable="URL"/>
+          </group>
+          <group prefix=" (" suffix=")">
+            <text term="accessed"/>
+            <date variable="accessed">
+              <date-part name="day"/>
+              <date-part name="month"/>
+              <date-part name="year"/>
+            </date>
+          </group>
+        </group>
+      </else-if>
+    </choose>
+  </macro>
+
+  <!-- ================= CITATION ================= -->
+  <citation et-al-min="4"
+            et-al-use-first="1"
+            disambiguate-add-year-suffix="true"
+            collapse="year">
+
+    <layout prefix="(" suffix=")" delimiter="; ">
+      <group delimiter=", ">
+        <text macro="author-short"/>
+        <text macro="year-date"/>
+      </group>
+    </layout>
+
+  </citation>
+
+  <!-- ================= BIBLIOGRAPHY ================= -->
+  <bibliography and="text"
+                et-al-min="4"
+                et-al-use-first="1">
+
+    <sort>
+      <key macro="author"/>
+      <key macro="year-date"/>
+      <key variable="title"/>
+    </sort>
+
+    <layout suffix=".">
+      <group delimiter=". ">
+        <group delimiter=" ">
+          <text macro="author"/>
+          <text macro="year-date" prefix="(" suffix=")"/>
+        </group>
+        <text macro="title"/>
+        <text macro="edition"/>
+        <text macro="publisher"/>
+      </group>
+      <text macro="access" prefix=". "/>
+    </layout>
+
+  </bibliography>
+
+</style>
